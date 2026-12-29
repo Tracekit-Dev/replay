@@ -56,6 +56,23 @@ export interface ReplayConfig {
    * to also capture image content). (default: true)
    */
   blockMedia?: boolean;
+
+  /**
+   * The notice that tells the visitor about the recording. It shows until the
+   * visitor closes it. Give an object to change the text or to add a link.
+   * Set false only if your own notice or consent step tells the visitor.
+   * (default: true)
+   */
+  notice?: boolean | ReplayNotice;
+}
+
+/** Text of the recording notice */
+export interface ReplayNotice {
+  text?: string;
+  button?: string;
+  /** Link to your privacy policy */
+  privacyUrl?: string;
+  privacyLabel?: string;
 }
 
 /** Fully resolved config with all defaults applied */
@@ -68,6 +85,8 @@ export interface ResolvedReplayConfig {
   maxBufferSize: number;
   inlineImages: boolean;
   blockMedia: boolean;
+  /** null: the host application tells the visitor itself */
+  notice: Required<ReplayNotice> | null;
   /** Inherited from BrowserClient */
   apiKey: string;
   /** Inherited from BrowserClient */

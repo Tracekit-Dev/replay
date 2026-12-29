@@ -6,7 +6,7 @@
  * Validates and clamps rate values to valid ranges.
  */
 
-import type { ReplayConfig, ResolvedReplayConfig } from './types';
+import type { ReplayConfig, ReplayNotice, ResolvedReplayConfig } from './types';
 
 const DEFAULTS = {
   sessionSampleRate: 0.1,
@@ -18,6 +18,13 @@ const DEFAULTS = {
   inlineImages: false,
   blockMedia: true,
 } as const;
+
+const DEFAULT_NOTICE: Required<ReplayNotice> = {
+  text: 'We record this visit to find and fix problems.',
+  button: 'OK',
+  privacyUrl: '',
+  privacyLabel: 'Privacy policy',
+};
 
 const MIN_IDLE_TIMEOUT_MS = 1_000;
 const MAX_IDLE_TIMEOUT_MS = 24 * 60 * 60 * 1000;
@@ -94,6 +101,7 @@ export function resolveReplayConfig(
     maxBufferSize: config.maxBufferSize ?? DEFAULTS.maxBufferSize,
     inlineImages: config.inlineImages ?? DEFAULTS.inlineImages,
     blockMedia: config.blockMedia ?? DEFAULTS.blockMedia,
+    notice: config.notice === false ? null : { ...DEFAULT_NOTICE, ...(typeof config.notice === 'object' ? config.notice : {}) },
     apiKey,
     endpoint,
   };

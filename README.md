@@ -34,6 +34,7 @@ replayIntegration({
   maxBufferSize: 24117248,  // 23MB max buffer before dropping oldest events
   inlineImages: false,      // Capture images as base64 data URIs
   blockMedia: true,         // Block img/video/canvas/svg/iframe from recording
+  notice: true,             // Tell the visitor about the recording
 });
 ```
 
@@ -47,6 +48,24 @@ replayIntegration({
 | `maxBufferSize` | `number` | `24117248` | Max buffer size in bytes before dropping oldest events (23MB) |
 | `inlineImages` | `boolean` | `false` | Inline images as base64 data URIs in the recording |
 | `blockMedia` | `boolean` | `true` | Replace media elements with placeholders |
+| `notice` | `boolean \| object` | `true` | Show a recording notice to the visitor |
+
+## Recording notice
+
+A visitor whose session is recorded sees a small notice until they close it. You can change the text and add a link:
+
+```javascript
+replayIntegration({
+  notice: {
+    text: 'We record this visit to find and fix problems.',
+    button: 'OK',
+    privacyUrl: '/privacy',
+    privacyLabel: 'Privacy policy',
+  },
+});
+```
+
+Set `notice: false` only if your own notice or consent step tells the visitor about the recording. The notice is not a consent step. If your law requires consent, start replay after the visitor agrees.
 
 ## Metadata
 

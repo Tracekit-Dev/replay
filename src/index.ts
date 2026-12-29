@@ -22,6 +22,7 @@ import type { ReplayConfig, ResolvedReplayConfig, Integration } from './types';
 import { resolveReplayConfig } from './config';
 import { record } from 'rrweb';
 import { startRecording } from './recorder';
+import { showRecordingNotice } from './notice';
 import { SessionManager } from './session';
 import { CompressionWorker } from './compression';
 import { ReplayTransport } from './transport';
@@ -40,6 +41,7 @@ export function replayIntegration(
   let transport: ReplayTransport | null = null;
   let stopRecording: (() => void) | null = null;
   let resolvedConfig: ResolvedReplayConfig | null = null;
+  let removeNotice: (() => void) | null = null;
 
   const integration: Integration & { flush(): void; getSessionId(): string } = {
     name: 'replay',
@@ -74,6 +76,7 @@ export function replayIntegration(
             session?.onEvent(event, isCheckout);
           });
           if (!stopRecording) transport!.stopRecordingWindow();
+          else if (resolvedConfig.notice) removeNotice ??= showRecordingNotice(resolvedConfig.notice);
         };
         const stop = () => {
           if (stopRecording) {
@@ -215,6 +218,8 @@ export function replayIntegration(
         } else {
           transport?.stopRecordingWindow();
         }
+        removeNotice?.();
+        removeNotice = null;
         transport?.destroy();
         compressionWorker?.destroy();
         session?.destroy();
@@ -255,4 +260,4 @@ export function replayIntegration(
 }
 
 // Re-export types for consumers
-export type { ReplayConfig, Integration } from './types';
+export type { ReplayConfig, ReplayNotice, Integration } from './types';

@@ -19,7 +19,7 @@ class FakeDocument {
 }
 
 function config(): ResolvedReplayConfig {
-  return { sessionSampleRate: 1, errorSampleRate: 0, unmask: [], idleTimeout: 1_000, flushInterval: 30_000, maxBufferSize: 1000, inlineImages: false, blockMedia: true, apiKey: 'key', endpoint: 'http://localhost' };
+  return { sessionSampleRate: 1, errorSampleRate: 0, unmask: [], idleTimeout: 1_000, flushInterval: 30_000, maxBufferSize: 1000, inlineImages: false, blockMedia: true, notice: null, apiKey: 'key', endpoint: 'http://localhost' };
 }
 
 describe('SessionManager lifecycle', () => {
